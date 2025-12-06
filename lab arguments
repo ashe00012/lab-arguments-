@@ -1,0 +1,69 @@
+# PART 1 — Basic Function Arguments
+
+def describe_pet(animal_type, pet_name):
+    print(f"I have a {animal_type} and its name is {pet_name}.")
+
+# Call the function 3 times
+describe_pet("dog", "Buddy")
+describe_pet("cat", "Mingming")
+describe_pet("hamster", "Choco")
+
+
+# -----------------------------------------
+# PART 2 — Positional vs Keyword Arguments
+# -----------------------------------------
+
+# Positional arguments
+describe_pet("dog", "Buddy")
+
+# Keyword arguments (reversed order)
+describe_pet(pet_name="Milo", animal_type="cat")
+
+
+# -----------------------------------------
+# PART 3 — Default Arguments
+# (We redefine the function to show the "modified" version)
+# -----------------------------------------
+
+def describe_pet(pet_name, animal_type="dog"):
+    print(f"I have a {animal_type} and its name is {pet_name}.")
+
+# Calls
+describe_pet("Brownie")            # Uses default animal_type = "dog"
+describe_pet("Nugget", "chicken")  # Override default
+
+
+# -----------------------------------------
+# PART 4 — Create Your Own Function
+# -----------------------------------------
+
+def order_drink(drink, size="medium", iced=False):
+    iced_text = "iced" if iced else "hot"
+    return f"Your order: {size} {iced_text} {drink}"
+
+# Task calls:
+print(order_drink("coffee"))                              # default: medium hot coffee
+print(order_drink("chocolate", size="large", iced=False))# large hot chocolate
+print(order_drink("milk tea", size="small", iced=True))  # small iced milk tea
+
+
+# -----------------------------------------
+# PART 5 — Mini Challenge (Calculator)
+# -----------------------------------------
+
+def compute(operation, num1, num2=1):
+    op = operation.lower()  # allow case-insensitive input
+    if op == "add":
+        return num1 + num2
+    elif op == "multiply":
+        return num1 * num2
+    elif op == "subtract":
+        return num1 - num2
+    else:
+        return "Invalid operation"
+
+# Task calls:
+print(compute("add", 5, 10))
+print(compute("multiply", num1=3, num2=4))
+print(compute("subtract", 20))        # uses default num2 = 1 -> 19
+print(compute("divide", 5, 2))        # invalid -> "Invalid operation"
